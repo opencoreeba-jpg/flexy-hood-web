@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEXY HOOD</title>
+    <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top, #1f1f1f 0%, #050505 55%, #000 100%);
+    color: white;
+    font-family: 'Exo 2', Arial, sans-serif;
+    line-height: 1.6;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 42px 42px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: 0 auto;
+    padding: 40px 0 70px;
+}
+
+.logo {
+    display: block;
+    width: min(520px, 90%);
+    margin: 0 auto 25px;
+    border-radius: 28px;
+    box-shadow: 0 0 35px rgba(255, 255, 255, 0.16);
+}
+
+.titolo {
+    font-size: clamp(38px, 6vw, 78px);
+    margin: 20px 0 14px;
+    color: white;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 800;
+    text-shadow: 0 0 24px rgba(255,255,255,0.28);
+}
+
+.sottotitolo {
+    font-size: clamp(25px, 3vw, 40px);
+    color: white;
+    margin: 36px 0 18px;
+    font-weight: 700;
+}
+
+p.sottotitolo {
+    font-size: clamp(18px, 2vw, 24px);
+    text-align: center;
+    max-width: 940px;
+    margin: 20px auto 38px;
+    padding: 28px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 24px;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.35);
+}
+
+.paragrafo {
+    font-size: 19px;
+    color: rgba(255,255,255,0.88);
+    margin: 0;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    margin: 42px 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+}
+
+.brand-table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 22px;
+    background: rgba(255,255,255,0.06);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.35);
+}
+
+.brand-table th {
+    padding: 18px;
+    font-size: 24px;
+    background: rgba(255,255,255,0.14);
+    text-align: left;
+}
+
+.brand-table td {
+    padding: 14px 18px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.brand-table tr:hover td {
+    background: rgba(255,255,255,0.12);
+}
+
+a,
+a:visited,
+a:hover,
+a:active {
+    color: white;
+    text-decoration: none;
+}
+
+a {
+    position: relative;
+    font-weight: 700;
+}
+
+a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0;
+    height: 2px;
+    background: white;
+    transition: width 0.25s ease;
+}
+
+a:hover::after {
+    width: 100%;
+}
+
+.brand-card {
+    margin: 24px 0;
+    padding: 26px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.035));
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 24px;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.32);
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.brand-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,0.32);
+    background: linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.055));
+}
+
+.brand-card .sottotitolo {
+    margin-top: 0;
+}
+
+.product-list {
+    padding: 28px 28px 28px 52px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 24px;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.32);
+    font-size: 20px;
+}
+
+.product-list > li {
+    margin: 20px 0;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.product-list ol {
+    margin-top: 12px;
+    padding-left: 28px;
+}
+
+.product-list ol li {
+    margin: 8px 0;
+    font-size: 18px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.88);
+}
+
+@media (max-width: 700px) {
+    .container {
+        width: 94%;
+        padding-top: 24px;
+    }
+
+    .brand-card {
+        padding: 20px;
+    }
+
+    .product-list {
+        padding: 22px 18px 22px 38px;
+    }
+
+    .brand-table th,
+    .brand-table td {
+        padding: 12px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <main class="container">
+<img class="logo" src="logo.jpeg" alt="Logo FLEXY HOOD">
+<h1 class="titolo">Benvenuti in FLEXY HOOD</h1>
+<hr >
+<p class="sottotitolo">Qui troverai consigli utili su dove acquistare prodotti di vario genere al miglior rapporto qualità-prezzo. Inoltre, quando il costo dei prodotti nuovi risulta particolarmente elevato, proponiamo anche valide alternative usate o ricondizionate, permettendoti di risparmiare senza rinunciare alla qualità.</p>
+<hr >
+<h2 class="sottotitolo">Ecco le principali marche con i loro siti ufficiali</h2>
+<table class="brand-table">
+  <tr>
+    <th style="color: white;">Marca</th>
+  </tr>
+  <tr><td><a href="https://www.nike.com/" style="color: white;">Nike</a></td></tr>
+  <tr><td><a href="https://www.adidas.com/" style="color: white;">Adidas</a></td></tr>
+  <tr><td><a href="https://www.newbalance.com/" style="color: white;">New Balance</a></td></tr>
+  <tr><td><a href="https://www.nike.com/jordan" style="color: white;">Jordan</a></td></tr>
+  <tr><td><a href="https://www.vans.com/" style="color: white;">Vans</a></td></tr>
+  <tr><td><a href="https://www.converse.com/" style="color: white;">Converse</a></td></tr>
+  <tr><td><a href="https://www.asics.com/" style="color: white;">ASICS</a></td></tr>
+  <tr><td><a href="https://www.puma.com/" style="color: white;">Puma</a></td></tr>
+  <tr><td><a href="https://www.salomon.com/" style="color: white;">Salomon</a></td></tr>
+  <tr><td><a href="https://www.on.com/" style="color: white;">On</a></td></tr>
+  <tr><td><a href="https://www.alexandermcqueen.com/" style="color: white;">Alexander McQueen</a></td></tr>
+  <tr><td><a href="https://www.louisvuitton.com/" style="color: white;">Louis Vuitton</a></td></tr>
+  <tr><td><a href="https://www.balenciaga.com/" style="color: white;">Balenciaga</a></td></tr>
+  <tr><td><a href="https://www.gucci.com/" style="color: white;">Gucci</a></td></tr>
+  <tr><td><a href="https://www.goldengoose.com/" style="color: white;">Golden Goose</a></td></tr>
+  <tr><td><a href="https://www.drmartens.com/" style="color: white;">Dr. Martens</a></td></tr>
+  <tr><td><a href="https://www.timberland.com/" style="color: white;">Timberland</a></td></tr>
+  <tr><td><a href="https://www.crocs.com/" style="color: white;">Crocs</a></td></tr>
+  <tr><td><a href="https://www.ugg.com/" style="color: white;">UGG</a></td></tr>
+  <tr><td><a href="https://www.veja-store.com/" style="color: white;">Veja</a></td></tr>
+</table>
+<hr>
+<section class="brand-card">
+<h2 class="sottotitolo">Nike</h2>
+<p class="paragrafo">Nike è considerata uno dei marchi più influenti nel mondo delle calzature sportive e delle sneakers. Grazie a design innovativi, collaborazioni esclusive e modelli iconici come Air Force 1, Dunk e Air Max, il brand è diventato un punto di riferimento sia per lo sport che per la moda streetwear. Ancora oggi è tra le marche più amate e acquistate dai giovani.</p>
+</section>
+
+<section class="brand-card">
+<h2 class="sottotitolo">Adidas</h2>
+<p class="paragrafo">Adidas è un marchio storico che combina prestazioni sportive e stile urbano. Le sue sneakers sono apprezzate per il comfort, la qualità costruttiva e la capacità di adattarsi alle tendenze del momento. Modelli come Samba, Gazelle e Campus continuano a essere tra i più richiesti dalle nuove generazioni.</p>
+</section>
+
+<section class="brand-card">
+<h2 class="sottotitolo">New Balance</h2>
+<p class="paragrafo">New Balance ha vissuto una crescita straordinaria negli ultimi anni, diventando uno dei marchi più popolari nel panorama sneaker. Le sue scarpe sono apprezzate per il comfort eccezionale, la qualità dei materiali e il design retrò che si abbina facilmente a qualsiasi stile.</p>
+</section>
+
+<section class="brand-card">
+<h2 class="sottotitolo">Jordan</h2>
+<p class="paragrafo">Jordan rappresenta una vera icona della cultura sneaker. Nato dalla collaborazione con il leggendario Michael Jordan, il marchio continua a dominare il mercato grazie a modelli esclusivi, edizioni limitate e una forte presenza nel mondo dello streetwear.</p>
+</section>
+
+<section class="brand-card">
+<h2 class="sottotitolo">Vans</h2>
+<p class="paragrafo">Vans è il simbolo della cultura skate e dello stile casual. Le sue scarpe, semplici ma immediatamente riconoscibili, sono diventate un elemento essenziale del guardaroba di milioni di giovani grazie alla loro versatilità e al design senza tempo.</p>
+</section>
+
+<section class="brand-card">
+<h2 class="sottotitolo">Converse</h2>
+<p class="paragrafo">Converse è uno dei marchi più iconici della storia delle calzature. Le celebri Chuck Taylor All Star continuano a essere indossate da generazioni di persone grazie a un design classico che non passa mai di moda.</p>
+</section>
+
+<section class="brand-card">
+<h2 class="sottotitolo">ASICS</h2>
+<p class="paragrafo">ASICS è rinomata per l'elevato comfort e le tecnologie avanzate sviluppate per il mondo della corsa. Negli ultimi anni molti suoi modelli sono diventati protagonisti anche nel settore fashion, conquistando sempre più appassionati di sneakers.</p>
+</section>
+
+<section class="brand-card">
+<h2 class="sottotitolo">Puma</h2>
+<p class="paragrafo">Puma è uno dei principali marchi sportivi a livello mondiale. Le sue scarpe combinano prestazioni, stile e accessibilità, risultando particolarmente apprezzate da chi cerca prodotti di qualità senza spendere cifre elevate.</p>
+</section>
+
+<section class="brand-card">
+<h2 class="sottotitolo">Salomon</h2>
+<p class="paragrafo">Salomon è passata dall'essere un marchio specializzato nell'outdoor a diventare una delle realtà più influenti nel settore delle sneakers moderne. Le sue scarpe tecniche sono oggi molto apprezzate anche nel mondo della moda urbana.</p>
+</section>
+
+<section class="brand-card">
+<h2 class="sottotitolo">On</h2>
+<p class="paragrafo">On è un marchio svizzero che ha conquistato rapidamente il mercato grazie all'innovativa tecnologia di ammortizzazione CloudTec. Le sue scarpe offrono un eccellente equilibrio tra comfort, prestazioni e design minimalista.</p>
+</section>
+
+<section class="brand-card">
+<h2 class="sottotitolo">Alexander McQueen</h2>
+<p class="paragrafo">Alexander McQueen è uno dei marchi di lusso più apprezzati dagli amanti delle sneakers premium. Le sue scarpe si distinguono per il design elegante, la qualità dei materiali e la caratteristica suola oversize che le rende immediatamente riconoscibili.</p>
+</section>
+
+<section class="brand-card">
+<h2 class="sottotitolo">Louis Vuitton</h2>
+<p class="paragrafo">Louis Vuitton rappresenta uno dei nomi più prestigiosi della moda mondiale. Le sue calzature uniscono artigianalità, materiali di altissima qualità e design esclusivi, rendendole tra le più desiderate nel segmento luxury.</p>
+</section>
+
+<section class="brand-card">
+<h2 class="sottotitolo">Balenciaga</h2>
+<p class="paragrafo">Balenciaga ha rivoluzionato il concetto di sneaker di lusso introducendo modelli audaci e innovativi. Grazie al suo stile distintivo e alle forme fuori dagli schemi, il marchio è diventato uno dei più influenti nel panorama fashion contemporaneo.</p>
+</section>
+
+<section class="brand-card">
+<h2 class="sottotitolo">Gucci</h2>
+<p class="paragrafo">Gucci è sinonimo di lusso, eleganza e qualità italiana. Le sue scarpe combinano tradizione artigianale e design moderno, attirando sia gli appassionati di alta moda che i giovani alla ricerca di prodotti esclusivi.</p>
+</section>
+
+<section class="brand-card">
+<h2 class="sottotitolo">Golden Goose</h2>
+<p class="paragrafo">Golden Goose è famosa per le sue sneakers dall'aspetto volutamente vissuto e per la lavorazione artigianale italiana. Il marchio ha conquistato il mercato premium grazie a uno stile unico che unisce lusso e casualità.</p>
+</section>
+
+<section class="brand-card">
+<h2 class="sottotitolo">Dr. Martens</h2>
+<p class="paragrafo">Dr. Martens è un marchio storico conosciuto soprattutto per i suoi stivali robusti e il design inconfondibile. Da decenni rappresenta una scelta popolare per chi cerca scarpe resistenti con una forte personalità.</p>
+</section>
+
+<section class="brand-card">
+<h2 class="sottotitolo">Timberland</h2>
+<p class="paragrafo">Timberland è celebre per i suoi iconici stivali premium, apprezzati sia per la qualità dei materiali sia per la loro durata nel tempo. Il marchio è diventato un simbolo della moda urbana oltre che dell'abbigliamento outdoor.</p>
+</section>
+
+<section class="brand-card">
+<h2 class="sottotitolo">Crocs</h2>
+<p class="paragrafo">Crocs ha trasformato una semplice scarpa comoda in un fenomeno globale. Grazie al comfort elevato, alle numerose personalizzazioni disponibili e alle collaborazioni con celebrità e brand famosi, continua a conquistare milioni di persone.</p>
+</section>
+
+<section class="brand-card">
+<h2 class="sottotitolo">UGG</h2>
+<p class="paragrafo">UGG è conosciuta in tutto il mondo per le sue calzature morbide e confortevoli. Negli ultimi anni il marchio è tornato protagonista delle tendenze fashion, soprattutto tra i giovani e gli appassionati di moda casual.</p>
+</section>
+
+<section class="brand-card">
+<h2 class="sottotitolo">Veja</h2>
+<p class="paragrafo">Veja si distingue per il suo forte impegno verso la sostenibilità e la produzione responsabile. Le sue sneakers dal design pulito e moderno rappresentano una scelta ideale per chi desidera unire stile, qualità e attenzione all'ambiente.</p>
+</section>
+<hr>
+
+
+<ol class="product-list">
+    <li>Nike
+        <ol>
+            <li><a href="https://www.footlocker.it/">Air Force 1</a></li>
+            <li><a href="https://www.aw-lab.com/">Air Max 90</a></li>
+            <li><a href="https://www.maxisport.com/">Air Max 95</a></li>
+            <li><a href="https://www.maxisport.com/">Dunk Low</a></li>
+            <li><a href="https://www.footdistrict.it/">Air Max Plus (TN)</a></li>
+        </ol>
+    </li>
+
+    <li>Adidas
+        <ol>
+            <li><a href="https://www.cisalfa.it/">Samba</a></li>
+            <li><a href="https://www.maxisport.com/">Gazelle</a></li>
+            <li><a href="https://www.maxisport.com/">Campus 00s</a></li>
+            <li><a href="https://www.prodirectsport.it/">Superstar</a></li>
+            <li><a href="https://www.adidas.it/">Stan Smith</a></li>
+        </ol>
+    </li>
+
+    <li>New Balance
+        <ol>
+            <li><a href="https://www.kingattitude.it/">550</a></li>
+            <li><a href="https://www.intersport.it/">574</a></li>
+            <li><a href="https://stockx.com/">9060</a></li>
+            <li><a href="https://stockx.com/">990v6</a></li>
+            <li><a href="https://www.decathlon.it/">2002R</a></li>
+        </ol>
+    </li>
+
+    <li>Jordan
+        <ol>
+            <li><a href="https://www.bstn.com/">Air Jordan 1</a></li>
+            <li><a href="https://www.footlocker.it/">Air Jordan 3</a></li>
+            <li><a href="https://hypeboost.com/">Air Jordan 4</a></li>
+            <li><a href="https://stockx.com/">Air Jordan 11</a></li>
+            <li><a href="https://www.footlocker.it/">Air Jordan 5</a></li>
+        </ol>
+    </li>
+
+    <li>Vans
+        <ol>
+            <li><a href="https://www.maxisport.com/">Old Skool</a></li>
+            <li><a href="https://www.maxisport.com/">Knu Skool</a></li>
+            <li><a href="https://www.cisalfasport.it/">Slip-On</a></li>
+            <li><a href="https://www.cisalfasport.it/">Authentic</a></li>
+            <li><a href="https://www.thelittlegreenbag.it/">Era</a></li>
+        </ol>
+    </li>
+
+    <li>Converse
+        <ol>
+            <li><a href="https://www.zalando.it/">Chuck Taylor All Star</a></li>
+            <li><a href="https://www.maxisport.com/">Chuck 70</a></li>
+            <li><a href="https://www.sarenza.it/">Run Star Hike</a></li>
+            <li><a href="https://www.cisalfasport.it/">Weapon</a></li>
+            <li><a href="https://www.maxisport.com/">One Star</a></li>
+        </ol>
+    </li>
+
+    <li>ASICS
+        <ol>
+            <li><a href="https://www.oneblockdown.it/">Gel-Kayano 14</a></li>
+            <li><a href="https://www.ventis.com/">Gel-NYC</a></li>
+            <li><a href="https://www.maxisport.com/">Gel-1130</a></li>
+            <li><a href="https://www.tifoshop.com/">Gel-Lyte III</a></li>
+            <li><a href="https://www.modivo.it/">Gel-Quantum</a></li>
+        </ol>
+    </li>
+
+    <li>Puma
+        <ol>
+            <li><a href="https://www.puma.com/">Suede Classic</a></li>
+            <li><a href="https://www.puma.com/">Speedcat</a></li>
+            <li><a href="https://www.puma.com/">Palermo</a></li>
+            <li><a href="https://www.aw-lab.com/">RS-X</a></li>
+            <li><a href="https://www.amazon.it/">Cali</a></li>
+        </ol>
+    </li>
+
+    <li>Salomon
+        <ol>
+            <li><a href="https://www.asos.com/">XT-6</a></li>
+            <li><a href="https://www.maxisport.com/">XT-4</a></li>
+            <li><a href="https://www.oneblockdown.it/">ACS Pro</a></li>
+            <li><a href="https://www.salomon.com/it-it/">Speedcross</a></li>
+            <li><a href="https://www.salomon.com/it-it/">XA Pro 3D</a></li>
+        </ol>
+    </li>
+
+    <li>On
+        <ol>
+            <li><a href="https://www.ilcorridore.com/">Cloud 5</a></li>
+            <li><a href="https://www.footlocker.it/">Cloudmonster</a></li>
+            <li><a href="https://www.lbmsport.it/">Cloudsurfer</a></li>
+            <li><a href="https://www.aw-lab.com/">Cloudswift</a></li>
+            <li><a href="https://www.sportano.it/">Cloudrunner</a></li>
+        </ol>
+    </li>
+
+    <li>Alexander McQueen
+        <ol>
+            <li><a href="https://www.farfetch.com/">Oversized Sneaker</a></li>
+            <li><a href="https://www.thebs.com/">Larry Sneaker</a></li>
+            <li><a href="https://www.farfetch.com/">Oversized Runner</a></li>
+            <li><a href="https://www.farfetch.com/">Court Trainer</a></li>
+            <li><a href="https://www.cuccuini.it/">Tread Slick</a></li>
+        </ol>
+    </li>
+
+    <li>Louis Vuitton
+        <ol>
+            <li><a href="https://www.ebay.com/shop/lv-trainer">LV Trainer</a></li>
+            <li><a href="https://stockx.com/">Skate Sneaker</a></li>
+            <li><a href="https://nl.vestiairecollective.com/">Run Away</a></li>
+            <li><a href="https://www.farfetch.com/">Rivoli</a></li>
+            <li><a href="https://www.crepslocker.com/collections/louis-vuitton-footwear">Charlie</a></li>
+        </ol>
+    </li>
+
+    <li>Balenciaga
+        <ol>
+            <li><a href="https://www.vestiairecollective.com/">Triple S</a></li>
+            <li><a href="https://www.goleadashop.com/">Track</a></li>
+            <li><a href="https://www.thecorner.com/">Runner</a></li>
+            <li><a href="https://www.vestiairecollective.com/">Speed Trainer</a></li>
+            <li><a href="https://www.balenciaga.com/">3XL</a></li>
+        </ol>
+    </li>
+
+    <li>Gucci
+        <ol>
+            <li><a href="https://www.giglio.com/">Ace</a></li>
+            <li><a href="https://www.fashiola.it/">Rhyton</a></li>
+            <li><a href="https://www.giglio.com/">Tennis 1977</a></li>
+            <li><a href="https://www.giglio.com/">Screener</a></li>
+            <li><a href="https://www.giglio.com/">Re-Web</a></li>
+        </ol>
+    </li>
+
+    <li>Golden Goose
+        <ol>
+            <li><a href="https://stockx.com/">Superstar</a></li>
+            <li><a href="https://www.goldengoose.com/">Ball Star</a></li>
+            <li><a href="https://www.miinto.it/">Stardan</a></li>
+            <li><a href="https://www.eleganza-shop.com/">Mid Star</a></li>
+            <li><a href="https://www.miinto.it/">Running Sole</a></li>
+        </ol>
+    </li>
+
+    <li>Dr. Martens
+        <ol>
+            <li><a href="https://www.idealo.de/">1460 Boot</a></li>
+            <li><a href="https://www.idealo.co.uk/">1461 Shoe</a></li>
+            <li><a href="https://www.idealo.de/">Jadon</a></li>
+            <li><a href="https://www.printemps.com/">Sinclair</a></li>
+            <li><a href="https://www.idealo.de/">2976 Chelsea</a></li>
+        </ol>
+    </li>
+
+    <li>Timberland
+        <ol>
+            <li><a href="https://www.kickz.com/">6-Inch Premium Boot</a></li>
+            <li><a href="https://www.timberland.com/">Euro Sprint</a></li>
+            <li><a href="https://www.sneakerjagers.com/">Field Boot</a></li>
+            <li><a href="https://www.ekosport.eu/">GreenStride Motion</a></li>
+            <li><a href="https://www.supersales.be/">Lincoln Peak</a></li>
+        </ol>
+    </li>
+
+    <li>Crocs
+        <ol>
+            <li><a href="https://www.amazon.it/">Classic Clog</a></li>
+            <li><a href="https://www.amazon.it/">Echo Clog</a></li>
+            <li><a href="https://www.zalando.it/">Mega Crush</a></li>
+            <li><a href="https://www.amazon.it/">Classic Platform</a></li>
+            <li><a href="https://www.crocs.eu/">All Terrain Clog</a></li>
+        </ol>
+    </li>
+
+    <li>UGG
+        <ol>
+            <li><a href="https://www.aboutyou.it/">Classic Mini</a></li>
+            <li><a href="https://www.idealo.de/">Classic Ultra Mini</a></li>
+            <li><a href="https://www.carmenboutique.it/">Tasman</a></li>
+            <li><a href="https://www.carmenboutique.it/">Tazz</a></li>
+            <li><a href="https://www.aboutyou.it/">Neumel</a></li>
+        </ol>
+    </li>
+
+    <li>Veja
+        <ol>
+            <li><a href="https://www.miinto.it/">V-10</a></li>
+            <li><a href="https://www.snowleader.com/">V-12</a></li>
+            <li><a href="https://www.miinto.it/">Campo</a></li>
+            <li><a href="https://www.zalando.it/">Esplar</a></li>
+            <li><a href="https://www.miinto.it/">Rio Branco</a></li>
+        </ol>
+    </li>
+</ol>
+    </main>
+</body>
+</html>
